@@ -1,0 +1,294 @@
+{
+  "palette": "01_warm_parchment",
+  "label": "Warm Parchment",
+  "sprites": {
+    "panel_9slice": {
+      "x": 4,
+      "y": 4,
+      "w": 48,
+      "h": 48,
+      "border_l": 16,
+      "border_t": 16,
+      "border_r": 16,
+      "border_b": 16
+    },
+    "dialogue_box_9slice": {
+      "x": 56,
+      "y": 4,
+      "w": 64,
+      "h": 48,
+      "border_l": 16,
+      "border_t": 16,
+      "border_r": 16,
+      "border_b": 16
+    },
+    "button_normal": {
+      "x": 124,
+      "y": 4,
+      "w": 48,
+      "h": 24,
+      "border_l": 8,
+      "border_t": 8,
+      "border_r": 8,
+      "border_b": 8
+    },
+    "button_hover": {
+      "x": 176,
+      "y": 4,
+      "w": 48,
+      "h": 24,
+      "border_l": 8,
+      "border_t": 8,
+      "border_r": 8,
+      "border_b": 8
+    },
+    "button_pressed": {
+      "x": 4,
+      "y": 56,
+      "w": 48,
+      "h": 24,
+      "border_l": 8,
+      "border_t": 8,
+      "border_r": 8,
+      "border_b": 8
+    },
+    "button_disabled": {
+      "x": 56,
+      "y": 56,
+      "w": 48,
+      "h": 24,
+      "border_l": 8,
+      "border_t": 8,
+      "border_r": 8,
+      "border_b": 8
+    },
+    "slot_empty": {
+      "x": 108,
+      "y": 56,
+      "w": 24,
+      "h": 24,
+      "border_l": 4,
+      "border_t": 4,
+      "border_r": 4,
+      "border_b": 4
+    },
+    "slot_selected": {
+      "x": 136,
+      "y": 56,
+      "w": 24,
+      "h": 24,
+      "border_l": 4,
+      "border_t": 4,
+      "border_r": 4,
+      "border_b": 4
+    },
+    "slot_locked": {
+      "x": 164,
+      "y": 56,
+      "w": 24,
+      "h": 24,
+      "border_l": 4,
+      "border_t": 4,
+      "border_r": 4,
+      "border_b": 4
+    },
+    "bar_frame": {
+      "x": 4,
+      "y": 84,
+      "w": 64,
+      "h": 12,
+      "border_l": 4,
+      "border_t": 4,
+      "border_r": 4,
+      "border_b": 4
+    },
+    "bar_fill_hp": {
+      "x": 72,
+      "y": 84,
+      "w": 60,
+      "h": 8,
+      "border_l": 2,
+      "border_t": 2,
+      "border_r": 2,
+      "border_b": 2
+    },
+    "bar_fill_mp": {
+      "x": 136,
+      "y": 84,
+      "w": 60,
+      "h": 8,
+      "border_l": 2,
+      "border_t": 2,
+      "border_r": 2,
+      "border_b": 2
+    },
+    "bar_fill_xp": {
+      "x": 4,
+      "y": 100,
+      "w": 60,
+      "h": 8,
+      "border_l": 2,
+      "border_t": 2,
+      "border_r": 2,
+      "border_b": 2
+    },
+    "checkbox_off": {
+      "x": 68,
+      "y": 100,
+      "w": 16,
+      "h": 16,
+      "border_l": 0,
+      "border_t": 0,
+      "border_r": 0,
+      "border_b": 0
+    },
+    "checkbox_on": {
+      "x": 88,
+      "y": 100,
+      "w": 16,
+      "h": 16,
+      "border_l": 0,
+      "border_t": 0,
+      "border_r": 0,
+      "border_b": 0
+    },
+    "radio_off": {
+      "x": 108,
+      "y": 100,
+      "w": 16,
+      "h": 16,
+      "border_l": 0,
+      "border_t": 0,
+      "border_r": 0,
+      "border_b": 0
+    },
+    "radio_on": {
+      "x": 128,
+      "y": 100,
+      "w": 16,
+      "h": 16,
+      "border_l": 0,
+      "border_t": 0,
+      "border_r": 0,
+      "border_b": 0
+    },
+    "slider_track": {
+      "x": 148,
+      "y": 100,
+      "w": 64,
+      "h": 8,
+      "border_l": 4,
+      "border_t": 2,
+      "border_r": 4,
+      "border_b": 2
+    },
+    "slider_grabber": {
+      "x": 216,
+      "y": 100,
+      "w": 14,
+      "h": 18,
+      "border_l": 3,
+      "border_t": 3,
+      "border_r": 3,
+      "border_b": 3
+    }
+  },
+  "icons": {
+    "heart": {
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "coin": {
+      "x": 16,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "star": {
+      "x": 32,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "shield": {
+      "x": 48,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "sword": {
+      "x": 0,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "potion": {
+      "x": 16,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "key": {
+      "x": 32,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "gem": {
+      "x": 48,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "lock": {
+      "x": 0,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    "gear": {
+      "x": 16,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    "sound_on": {
+      "x": 32,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    "sound_off": {
+      "x": 48,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    "check": {
+      "x": 0,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    "cross": {
+      "x": 16,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    "arrow_right": {
+      "x": 32,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    "bag": {
+      "x": 48,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    }
+  }
+}
