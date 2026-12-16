@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CrispUI — Interactive Pixel UI Theme Previewer</title>
+<style>
+  :root { --bg: #181722; --card: #232232; --border: #3d3b54; --accent: #e8b860; --text: #fff8ec; --muted: #a6a3bd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); padding: 18px 22px; }
+  img { image-rendering: pixelated; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 21px; }
+  .sub { font-size: 13px; color: var(--muted); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 13px; }
+  .tab.active { background: var(--accent); color: #181722; border-color: var(--accent); }
+  .layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .pix-btn { cursor: pointer; background: none; border: none; padding: 0; position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .pix-btn span { position: absolute; font-weight: 800; font-size: 14px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,0.65); pointer-events: none; }
+  .bar-stack { position: relative; width: 192px; height: 36px; }
+  .bar-stack img.frame { position: absolute; inset: 0; width: 192px; height: 36px; }
+  .bar-stack .fill-wrap { position: absolute; left: 6px; top: 6px; height: 24px; overflow: hidden; transition: width 0.2s ease; }
+  .bar-stack .fill-wrap img { width: 180px; height: 24px; display: block; }
+  .panel-demo { position: relative; width: 256px; height: 192px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .panel-demo img.bg { position: absolute; inset: 0; width: 256px; height: 192px; }
+  .panel-demo .inner { position: relative; z-index: 2; text-align: center; padding: 16px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CrispUI — Live 16x16 Pixel UI Theme Previewer</h1>
+    <div class="sub">Test all 5 themes live in-browser (pixel-perfect nearest-neighbor rendering · Godot 4 .tres + Unity 9-slice ready)</div>
+  </div>
+  <div class="sub">Free Warm Parchment sample below · All 5 themes in Pro pack ($6.99)</div>
+</header>
+<div class="tabs" id="tabs"></div>
+<div class="layout">
+  <div class="box">
+    <div class="label">Interactive Controls (Click Buttons, Toggle Checkboxes, Adjust HP/MP)</div>
+    <div class="row" id="btnRow"></div>
+    <div class="row" id="slotRow"></div>
+    <div class="row">
+      <div>
+        <div class="sub" style="margin-bottom:4px">HP Bar (<span id="hpVal">78</span>%)</div>
+        <div class="bar-stack"><img class="frame" id="hpFrame"><div class="fill-wrap" id="hpWrap"><img id="hpFill"></div></div>
+      </div>
+      <div>
+        <div class="sub" style="margin-bottom:4px">MP Bar (<span id="mpVal">64</span>%)</div>
+        <div class="bar-stack"><img class="frame" id="mpFrame"><div class="fill-wrap" id="mpWrap"><img id="mpFill"></div></div>
+      </div>
+    </div>
+    <div class="row">
+      <label class="sub">HP <input id="hpSlider" type="range" min="10" max="100" value="78"></label>
+      <label class="sub">MP <input id="mpSlider" type="range" min="10" max="100" value="64"></label>
+      <img id="chkImg" width="32" height="32" style="cursor:pointer" title="Toggle Checkbox">
+      <img id="radImg" width="32" height="32" style="cursor:pointer" title="Toggle Radio">
+    </div>
+  </div>
+  <div class="box">
+    <div class="label">9-Slice Dialogue Panel &amp; 16x16 Pixel Icon Sheet (3x Zoom)</div>
+    <div class="row">
+      <div class="panel-demo">
+        <img class="bg" id="panelImg">
+        <div class="inner" id="panelText">CrispUI 9-Slice<br/>Zero Blur<br/>Godot 4 + Unity</div>
+      </div>
+      <img id="iconSheet" width="192" height="192" alt="16x16 icon sheet">
+    </div>
+  </div>
+</div>
+<script>
+const PALETTES = {"01_warm_parchment": "Warm Parchment", "02_cozy_wood": "Cozy Wood", "03_midnight_slate": "Midnight Slate", "04_forest_rpg": "Forest RPG", "05_retro_crt": "Retro CRT"};
+let current = "01_warm_parchment";
+let chk = true, rad = true, selSlot = 1;
+
+function p(file) { return `palettes/${current}/${file}`; }
+
+function render() {
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  Object.entries(PALETTES).forEach(([k, label]) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (k === current ? " active" : "");
+    b.textContent = label;
+    b.onclick = () => { current = k; render(); };
+    tabs.appendChild(b);
+  });
+
+  const btnRow = document.getElementById("btnRow");
+  btnRow.innerHTML = "";
+  ["Play", "Options", "Locked"].forEach((txt, i) => {
+    const b = document.createElement("button");
+    b.className = "pix-btn";
+    const img = document.createElement("img");
+    img.width = 144; img.height = 72;
+    img.src = i === 2 ? p("slices/button_disabled.png") : p("slices/button_normal.png");
+    if (i < 2) {
+      b.onmouseenter = () => img.src = p("slices/button_hover.png");
+      b.onmouseleave = () => img.src = p("slices/button_normal.png");
+      b.onmousedown = () => img.src = p("slices/button_pressed.png");
+      b.onmouseup = () => img.src = p("slices/button_hover.png");
+    }
+    const sp = document.createElement("span");
+    sp.textContent = txt;
+    b.appendChild(img); b.appendChild(sp);
+    btnRow.appendChild(b);
+  });
+
+  const slotRow = document.getElementById("slotRow");
+  slotRow.innerHTML = "";
+  for (let i = 0; i < 4; i++) {
+    const img = document.createElement("img");
+    img.width = 48; img.height = 48; img.style.cursor = "pointer";
+    img.src = i === 3 ? p("slices/slot_locked.png") : (i === selSlot ? p("slices/slot_selected.png") : p("slices/slot_empty.png"));
+    if (i < 3) img.onclick = () => { selSlot = i; render(); };
+    slotRow.appendChild(img);
+  }
+
+  document.getElementById("hpFrame").src = p("slices/bar_frame.png");
+  document.getElementById("hpFill").src = p("slices/bar_fill_hp.png");
+  document.getElementById("mpFrame").src = p("slices/bar_frame.png");
+  document.getElementById("mpFill").src = p("slices/bar_fill_mp.png");
+  document.getElementById("panelImg").src = p("slices/dialogue_box_9slice.png");
+  document.getElementById("iconSheet").src = p("icons_16x16.png");
+  document.getElementById("chkImg").src = chk ? p("slices/checkbox_on.png") : p("slices/checkbox_off.png");
+  document.getElementById("radImg").src = rad ? p("slices/radio_on.png") : p("slices/radio_off.png");
+  updateBars();
+}
+
+function updateBars() {
+  const hp = parseInt(document.getElementById("hpSlider").value, 10);
+  const mp = parseInt(document.getElementById("mpSlider").value, 10);
+  document.getElementById("hpVal").textContent = hp;
+  document.getElementById("mpVal").textContent = mp;
+  document.getElementById("hpWrap").style.width = Math.round(180 * hp / 100) + "px";
+  document.getElementById("mpWrap").style.width = Math.round(180 * mp / 100) + "px";
+}
+
+document.getElementById("hpSlider").oninput = updateBars;
+document.getElementById("mpSlider").oninput = updateBars;
+document.getElementById("chkImg").onclick = () => { chk = !chk; render(); };
+document.getElementById("radImg").onclick = () => { rad = !rad; render(); };
+render();
+</script>
+</body>
+</html>
