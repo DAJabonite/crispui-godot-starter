@@ -3,32 +3,66 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="data:," />
 <title>CrispUI — Interactive Pixel UI Theme Previewer</title>
 <style>
-  :root { --bg: #181722; --card: #232232; --border: #3d3b54; --accent: #e8b860; --text: #fff8ec; --muted: #a6a3bd; }
+  :root { --bg: #181722; --card: #232232; --border: #3d3b54; --accent: #e8b860; --text: #fff8ec; --muted: #c2bfd6; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); padding: 18px 22px; }
-  img { image-rendering: pixelated; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
-  h1 { margin: 0; font-size: 21px; }
-  .sub { font-size: 13px; color: var(--muted); }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 16px; line-height: 1.45; background: var(--bg); color: var(--text); padding: 18px 22px; }
+  img { image-rendering: pixelated; max-width: 100%; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
+  h1 { margin: 0 0 4px 0; font-size: 22px; line-height: 1.25; }
+  .sub { font-size: 14px; color: var(--muted); }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .tab { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 13px; }
+  .tab { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 10px 16px; min-height: 44px; min-width: 44px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px; }
+  .tab:hover { border-color: var(--accent); }
+  .tab:focus-visible, .pix-btn:focus-visible, .slot-btn:focus-visible, .icon-toggle:focus-visible, .px-range-native:focus-visible + .px-slider-visual { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tab.active { background: var(--accent); color: #181722; border-color: var(--accent); }
   .layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
-  .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-  .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; min-width: 0; }
+  .label { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .pix-btn { cursor: pointer; background: none; border: none; padding: 0; position: relative; display: inline-flex; align-items: center; justify-content: center; }
-  .pix-btn span { position: absolute; font-weight: 800; font-size: 14px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,0.65); pointer-events: none; }
+  .pix-btn { cursor: pointer; background: none; border: none; padding: 0; min-width: 44px; min-height: 44px; position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .pix-btn.is-disabled { cursor: not-allowed; opacity: 0.92; }
+  .pix-btn span { position: absolute; font-weight: 800; font-size: 16px; pointer-events: none; }
+  .slot-btn { cursor: pointer; background: none; border: none; padding: 0; min-width: 48px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+  .slot-btn.is-locked { cursor: not-allowed; }
+  .slot-btn img { width: 48px; height: 48px; display: block; }
+  .bars-grid { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+  .bar-caption { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
   .bar-stack { position: relative; width: 192px; height: 36px; }
   .bar-stack img.frame { position: absolute; inset: 0; width: 192px; height: 36px; }
-  .bar-stack .fill-wrap { position: absolute; left: 6px; top: 6px; height: 24px; overflow: hidden; transition: width 0.2s ease; }
-  .bar-stack .fill-wrap img { width: 180px; height: 24px; display: block; }
-  .panel-demo { position: relative; width: 256px; height: 192px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .bar-stack .fill-wrap { position: absolute; left: 6px; top: 6px; height: 24px; overflow: hidden; transition: width 0.18s ease; }
+  .bar-stack .fill-wrap img { width: 180px; height: 24px; max-width: none; display: block; }
+  .sliders-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .range-field { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); min-height: 44px; }
+  .range-field input[type="range"] { width: 112px; min-height: 44px; accent-color: var(--accent); cursor: pointer; }
+  .toggles-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 10px; }
+  .toggle-wrap { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); }
+  .icon-toggle { cursor: pointer; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 0; min-width: 44px; min-height: 44px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .icon-toggle img { width: 32px; height: 32px; display: block; }
+  .px-slider-block { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .px-slider-title { font-size: 14px; color: var(--muted); min-width: 110px; }
+  .px-slider-shell { position: relative; width: 192px; height: 44px; display: inline-flex; align-items: center; }
+  .px-slider-visual { position: relative; width: 192px; height: 36px; pointer-events: none; }
+  .px-slider-track { position: absolute; left: 0; top: 8px; width: 192px; height: 20px; display: block; }
+  .px-slider-grabber { position: absolute; top: 0; width: 28px; height: 36px; display: block; }
+  .px-range-native { position: absolute; inset: 0; width: 100%; height: 44px; margin: 0; opacity: 0; cursor: pointer; }
+  .preview-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .panel-demo { position: relative; width: 256px; height: 192px; max-width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
   .panel-demo img.bg { position: absolute; inset: 0; width: 256px; height: 192px; }
-  .panel-demo .inner { position: relative; z-index: 2; text-align: center; padding: 16px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+  .panel-demo .inner { position: relative; z-index: 2; text-align: center; padding: 18px; font-weight: 700; font-size: 16px; line-height: 1.4; }
+  .icon-sheet { width: 192px; height: 192px; display: block; }
+  .status-line { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  @media (max-width: 820px) {
+    body { padding: 14px; }
+    .layout { grid-template-columns: 1fr; }
+    .box { padding: 14px; }
+    .pix-btn img { width: 120px; height: 60px; }
+    .range-field input[type="range"] { width: 96px; }
+  }
 </style>
+<style id="dynStyle"></style>
 </head>
 <body>
 <header>
@@ -36,57 +70,92 @@
     <h1>CrispUI — Live 16x16 Pixel UI Theme Previewer</h1>
     <div class="sub">Test all 5 themes live in-browser (pixel-perfect nearest-neighbor rendering · Godot 4 .tres + Unity 9-slice ready)</div>
   </div>
-  <div class="sub">Free Warm Parchment sample below · All 5 themes in Pro pack ($6.99)</div>
+  <div class="sub">Free Warm Parchment sample included · All 5 themes in Pro pack ($6.99)</div>
 </header>
-<div class="tabs" id="tabs"></div>
-<div class="layout">
-  <div class="box">
-    <div class="label">Interactive Controls (Click Buttons, Toggle Checkboxes, Adjust HP/MP)</div>
+<div class="tabs" id="tabs" role="tablist" aria-label="CrispUI Palettes"></div>
+<main class="layout">
+  <section class="box" aria-label="Interactive Controls">
+    <div class="label">Interactive Controls (Buttons, Slots, Bars, Toggles &amp; Slider)</div>
     <div class="row" id="btnRow"></div>
     <div class="row" id="slotRow"></div>
-    <div class="row">
+    <div class="bars-grid">
       <div>
-        <div class="sub" style="margin-bottom:4px">HP Bar (<span id="hpVal">78</span>%)</div>
-        <div class="bar-stack"><img class="frame" id="hpFrame"><div class="fill-wrap" id="hpWrap"><img id="hpFill"></div></div>
+        <div class="bar-caption">HP Bar (<span id="hpVal">78</span>%)</div>
+        <div class="bar-stack"><img class="frame" id="hpFrame" alt=""><div class="fill-wrap" id="hpWrap"><img id="hpFill" alt="HP bar fill"></div></div>
       </div>
       <div>
-        <div class="sub" style="margin-bottom:4px">MP Bar (<span id="mpVal">64</span>%)</div>
-        <div class="bar-stack"><img class="frame" id="mpFrame"><div class="fill-wrap" id="mpWrap"><img id="mpFill"></div></div>
+        <div class="bar-caption">MP Bar (<span id="mpVal">64</span>%)</div>
+        <div class="bar-stack"><img class="frame" id="mpFrame" alt=""><div class="fill-wrap" id="mpWrap"><img id="mpFill" alt="MP bar fill"></div></div>
+      </div>
+      <div>
+        <div class="bar-caption">XP Bar (<span id="xpVal">52</span>%)</div>
+        <div class="bar-stack"><img class="frame" id="xpFrame" alt=""><div class="fill-wrap" id="xpWrap"><img id="xpFill" alt="XP bar fill"></div></div>
       </div>
     </div>
-    <div class="row">
-      <label class="sub">HP <input id="hpSlider" type="range" min="10" max="100" value="78"></label>
-      <label class="sub">MP <input id="mpSlider" type="range" min="10" max="100" value="64"></label>
-      <img id="chkImg" width="32" height="32" style="cursor:pointer" title="Toggle Checkbox">
-      <img id="radImg" width="32" height="32" style="cursor:pointer" title="Toggle Radio">
+    <div class="sliders-row">
+      <label class="range-field" for="hpSlider">HP <input id="hpSlider" type="range" min="10" max="100" value="78"></label>
+      <label class="range-field" for="mpSlider">MP <input id="mpSlider" type="range" min="10" max="100" value="64"></label>
+      <label class="range-field" for="xpSlider">XP <input id="xpSlider" type="range" min="10" max="100" value="52"></label>
     </div>
-  </div>
-  <div class="box">
+    <div class="toggles-row">
+      <div class="toggle-wrap">
+        <button type="button" class="icon-toggle" id="chkBtn" role="checkbox" aria-checked="true" aria-label="Toggle pixel checkbox">
+          <img id="chkImg" width="32" height="32" alt="">
+        </button>
+        <span id="chkLabel">Show Grid: On</span>
+      </div>
+      <div class="toggle-wrap">
+        <button type="button" class="icon-toggle" id="radBtn" role="radio" aria-checked="true" aria-label="Toggle pixel radio">
+          <img id="radImg" width="32" height="32" alt="">
+        </button>
+        <span id="radLabel">SFX Mode: Crisp</span>
+      </div>
+    </div>
+    <div class="px-slider-block">
+      <label class="px-slider-title" for="pxSlider">Pixel Slider (<span id="pxVal">65</span>%)</label>
+      <div class="px-slider-shell">
+        <input class="px-range-native" id="pxSlider" type="range" min="0" max="100" value="65" aria-label="Pixel Slider Volume">
+        <div class="px-slider-visual" aria-hidden="true">
+          <img class="px-slider-track" id="pxTrack" alt="">
+          <img class="px-slider-grabber" id="pxGrabber" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="box" aria-label="Dialogue Panel and Icon Sheet">
     <div class="label">9-Slice Dialogue Panel &amp; 16x16 Pixel Icon Sheet (3x Zoom)</div>
-    <div class="row">
+    <div class="preview-pair">
       <div class="panel-demo">
-        <img class="bg" id="panelImg">
+        <img class="bg" id="panelImg" alt="">
         <div class="inner" id="panelText">CrispUI 9-Slice<br/>Zero Blur<br/>Godot 4 + Unity</div>
       </div>
-      <img id="iconSheet" width="192" height="192" alt="16x16 icon sheet">
+      <img class="icon-sheet" id="iconSheet" width="192" height="192" alt="16x16 pixel icon sheet">
     </div>
-  </div>
-</div>
+    <div class="status-line" id="statusLine">Active theme: Warm Parchment · Dark ink contrast enabled</div>
+  </section>
+</main>
 <script>
-const PALETTES = {"01_warm_parchment": "Warm Parchment", "02_cozy_wood": "Cozy Wood", "03_midnight_slate": "Midnight Slate", "04_forest_rpg": "Forest RPG", "05_retro_crt": "Retro CRT"};
+const PALETTES = {"01_warm_parchment": {"label": "Warm Parchment", "textColor": "#3a271c", "isLight": true, "shadow": "0 1px 0 rgba(255, 248, 236, 0.6)", "disabledText": "rgba(58, 39, 28, 0.76)"}, "02_cozy_wood": {"label": "Cozy Wood", "textColor": "#faeed6", "isLight": false, "shadow": "0 2px 0 rgba(0, 0, 0, 0.72)", "disabledText": "rgba(238, 242, 252, 0.74)"}, "03_midnight_slate": {"label": "Midnight Slate", "textColor": "#eef2fc", "isLight": false, "shadow": "0 2px 0 rgba(0, 0, 0, 0.72)", "disabledText": "rgba(238, 242, 252, 0.74)"}, "04_forest_rpg": {"label": "Forest RPG", "textColor": "#ecf8e8", "isLight": false, "shadow": "0 2px 0 rgba(0, 0, 0, 0.72)", "disabledText": "rgba(238, 242, 252, 0.74)"}, "05_retro_crt": {"label": "Retro CRT", "textColor": "#c4ffe8", "isLight": false, "shadow": "0 2px 0 rgba(0, 0, 0, 0.72)", "disabledText": "rgba(238, 242, 252, 0.74)"}};
 let current = "01_warm_parchment";
-let chk = true, rad = true, selSlot = 1;
+let chk = true;
+let rad = true;
+let selSlot = 1;
+let actionStatus = "";
 
 function p(file) { return `palettes/${current}/${file}`; }
 
 function render() {
+  const pal = PALETTES[current];
   const tabs = document.getElementById("tabs");
   tabs.innerHTML = "";
-  Object.entries(PALETTES).forEach(([k, label]) => {
+  Object.entries(PALETTES).forEach(([k, info]) => {
     const b = document.createElement("button");
+    b.type = "button";
     b.className = "tab" + (k === current ? " active" : "");
-    b.textContent = label;
-    b.onclick = () => { current = k; render(); };
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", k === current ? "true" : "false");
+    b.textContent = info.label;
+    b.addEventListener("click", () => { current = k; actionStatus = ""; render(); });
     tabs.appendChild(b);
   });
 
@@ -94,56 +163,123 @@ function render() {
   btnRow.innerHTML = "";
   ["Play", "Options", "Locked"].forEach((txt, i) => {
     const b = document.createElement("button");
-    b.className = "pix-btn";
+    b.type = "button";
+    const isLocked = i === 2;
+    b.className = "pix-btn" + (isLocked ? " is-disabled" : "");
+    b.disabled = isLocked;
     const img = document.createElement("img");
-    img.width = 144; img.height = 72;
-    img.src = i === 2 ? p("slices/button_disabled.png") : p("slices/button_normal.png");
-    if (i < 2) {
-      b.onmouseenter = () => img.src = p("slices/button_hover.png");
-      b.onmouseleave = () => img.src = p("slices/button_normal.png");
-      b.onmousedown = () => img.src = p("slices/button_pressed.png");
-      b.onmouseup = () => img.src = p("slices/button_hover.png");
+    img.width = 144;
+    img.height = 72;
+    img.alt = "";
+    img.src = isLocked ? p("slices/button_disabled.png") : p("slices/button_normal.png");
+    if (!isLocked) {
+      b.addEventListener("mouseenter", () => { img.src = p("slices/button_hover.png"); });
+      b.addEventListener("mouseleave", () => { img.src = p("slices/button_normal.png"); });
+      b.addEventListener("mousedown", () => { img.src = p("slices/button_pressed.png"); });
+      b.addEventListener("mouseup", () => { img.src = p("slices/button_hover.png"); });
+      b.addEventListener("click", () => {
+        actionStatus = `Clicked ${txt} in ${pal.label}`;
+        updateStatus();
+      });
     }
     const sp = document.createElement("span");
     sp.textContent = txt;
-    b.appendChild(img); b.appendChild(sp);
+    b.appendChild(img);
+    b.appendChild(sp);
     btnRow.appendChild(b);
   });
 
   const slotRow = document.getElementById("slotRow");
   slotRow.innerHTML = "";
   for (let i = 0; i < 4; i++) {
+    const isLocked = i === 3;
+    const isSelected = i === selSlot;
+    const sb = document.createElement("button");
+    sb.type = "button";
+    sb.className = "slot-btn" + (isLocked ? " is-locked" : "");
+    sb.disabled = isLocked;
+    sb.setAttribute("aria-pressed", isSelected ? "true" : "false");
+    sb.setAttribute("aria-label", isLocked ? `Slot ${i + 1} locked` : `Inventory slot ${i + 1}`);
     const img = document.createElement("img");
-    img.width = 48; img.height = 48; img.style.cursor = "pointer";
-    img.src = i === 3 ? p("slices/slot_locked.png") : (i === selSlot ? p("slices/slot_selected.png") : p("slices/slot_empty.png"));
-    if (i < 3) img.onclick = () => { selSlot = i; render(); };
-    slotRow.appendChild(img);
+    img.width = 48;
+    img.height = 48;
+    img.alt = "";
+    img.src = isLocked ? p("slices/slot_locked.png") : (isSelected ? p("slices/slot_selected.png") : p("slices/slot_empty.png"));
+    if (!isLocked) {
+      sb.addEventListener("click", () => {
+        selSlot = i;
+        actionStatus = `Selected slot ${i + 1}`;
+        render();
+      });
+    }
+    sb.appendChild(img);
+    slotRow.appendChild(sb);
   }
 
   document.getElementById("hpFrame").src = p("slices/bar_frame.png");
   document.getElementById("hpFill").src = p("slices/bar_fill_hp.png");
   document.getElementById("mpFrame").src = p("slices/bar_frame.png");
   document.getElementById("mpFill").src = p("slices/bar_fill_mp.png");
+  document.getElementById("xpFrame").src = p("slices/bar_frame.png");
+  document.getElementById("xpFill").src = p("slices/bar_fill_xp.png");
+  document.getElementById("pxTrack").src = p("slices/slider_track.png");
+  document.getElementById("pxGrabber").src = p("slices/slider_grabber.png");
   document.getElementById("panelImg").src = p("slices/dialogue_box_9slice.png");
   document.getElementById("iconSheet").src = p("icons_16x16.png");
+
+  const chkBtn = document.getElementById("chkBtn");
+  chkBtn.setAttribute("aria-checked", chk ? "true" : "false");
   document.getElementById("chkImg").src = chk ? p("slices/checkbox_on.png") : p("slices/checkbox_off.png");
+  document.getElementById("chkLabel").textContent = chk ? "Show Grid: On" : "Show Grid: Off";
+
+  const radBtn = document.getElementById("radBtn");
+  radBtn.setAttribute("aria-checked", rad ? "true" : "false");
   document.getElementById("radImg").src = rad ? p("slices/radio_on.png") : p("slices/radio_off.png");
-  updateBars();
+  document.getElementById("radLabel").textContent = rad ? "SFX Mode: Crisp" : "SFX Mode: Muted";
+
+  updateStatus();
+  updateDynamicStyles();
 }
 
-function updateBars() {
+function updateStatus() {
+  const pal = PALETTES[current];
+  const note = pal.isLight ? "Dark ink (#3A271C) on light parchment" : "Light ink on dark pixel panel";
+  const prefix = actionStatus ? `${actionStatus} · ` : "";
+  document.getElementById("statusLine").textContent = `${prefix}Theme: ${pal.label} · ${note}`;
+}
+
+function updateDynamicStyles() {
+  const pal = PALETTES[current];
   const hp = parseInt(document.getElementById("hpSlider").value, 10);
   const mp = parseInt(document.getElementById("mpSlider").value, 10);
+  const xp = parseInt(document.getElementById("xpSlider").value, 10);
+  const pxVal = parseInt(document.getElementById("pxSlider").value, 10);
   document.getElementById("hpVal").textContent = hp;
   document.getElementById("mpVal").textContent = mp;
-  document.getElementById("hpWrap").style.width = Math.round(180 * hp / 100) + "px";
-  document.getElementById("mpWrap").style.width = Math.round(180 * mp / 100) + "px";
+  document.getElementById("xpVal").textContent = xp;
+  document.getElementById("pxVal").textContent = pxVal;
+
+  const hpW = Math.round(180 * hp / 100);
+  const mpW = Math.round(180 * mp / 100);
+  const xpW = Math.round(180 * xp / 100);
+  const grabX = Math.round((192 - 28) * pxVal / 100);
+
+  document.getElementById("dynStyle").textContent = `
+    .panel-demo .inner, .pix-btn span { color: ${pal.textColor}; text-shadow: ${pal.shadow}; }
+    .pix-btn.is-disabled span { color: ${pal.disabledText}; text-shadow: none; }
+    #hpWrap { width: ${hpW}px; }
+    #mpWrap { width: ${mpW}px; }
+    #xpWrap { width: ${xpW}px; }
+    #pxGrabber { left: ${grabX}px; }
+  `;
 }
 
-document.getElementById("hpSlider").oninput = updateBars;
-document.getElementById("mpSlider").oninput = updateBars;
-document.getElementById("chkImg").onclick = () => { chk = !chk; render(); };
-document.getElementById("radImg").onclick = () => { rad = !rad; render(); };
+document.getElementById("hpSlider").addEventListener("input", updateDynamicStyles);
+document.getElementById("mpSlider").addEventListener("input", updateDynamicStyles);
+document.getElementById("xpSlider").addEventListener("input", updateDynamicStyles);
+document.getElementById("pxSlider").addEventListener("input", updateDynamicStyles);
+document.getElementById("chkBtn").addEventListener("click", () => { chk = !chk; actionStatus = `Checkbox ${chk ? "checked" : "unchecked"}`; render(); });
+document.getElementById("radBtn").addEventListener("click", () => { rad = !rad; actionStatus = `Radio ${rad ? "selected" : "unselected"}`; render(); });
 render();
 </script>
 </body>

@@ -1,0 +1,144 @@
+[gd_resource type="Theme" load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/panel_9slice.png" id="1_panel"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/button_normal.png" id="2_btn_norm"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/button_hover.png" id="3_btn_hov"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/button_pressed.png" id="4_btn_prs"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/button_disabled.png" id="5_btn_dis"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/bar_frame.png" id="6_bar_bg"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/bar_fill_hp.png" id="7_bar_hp"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/checkbox_off.png" id="8_chk_off"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/checkbox_on.png" id="9_chk_on"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/radio_off.png" id="10_rad_off"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/radio_on.png" id="11_rad_on"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/slider_track.png" id="12_sld_trk"]
+[ext_resource type="Texture2D" path="res://crispui/01_warm_parchment/slices/slider_grabber.png" id="13_sld_grb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = ExtResource("1_panel")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+content_margin_left = 20.0
+content_margin_top = 18.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
+texture = ExtResource("2_btn_norm")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_hover"]
+texture = ExtResource("3_btn_hov")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_pressed"]
+texture = ExtResource("4_btn_prs")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_disabled"]
+texture = ExtResource("5_btn_dis")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_bg"]
+texture = ExtResource("6_bar_bg")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_fill"]
+texture = ExtResource("7_bar_hp")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_slider"]
+texture = ExtResource("12_sld_trk")
+texture_margin_left = 4.0
+texture_margin_top = 2.0
+texture_margin_right = 4.0
+texture_margin_bottom = 2.0
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[resource]
+default_font_size = 16
+Button/colors/font_color = Color(0.2275, 0.1529, 0.1098, 1.0000)
+Button/colors/font_hover_color = Color(0.2275, 0.1529, 0.1098, 1.0000)
+Button/colors/font_pressed_color = Color(0.2275, 0.1529, 0.1098, 1.0000)
+Button/colors/font_disabled_color = Color(0.2275, 0.1529, 0.1098, 0.7059)
+Button/styles/disabled = SubResource("StyleBoxTexture_btn_disabled")
+Button/styles/focus = SubResource("StyleBoxTexture_btn_hover")
+Button/styles/hover = SubResource("StyleBoxTexture_btn_hover")
+Button/styles/normal = SubResource("StyleBoxTexture_btn_normal")
+Button/styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+CheckBox/colors/font_color = Color(0.2275, 0.1529, 0.1098, 1.0000)
+CheckBox/icons/checked = ExtResource("9_chk_on")
+CheckBox/icons/unchecked = ExtResource("8_chk_off")
+CheckBox/icons/radio_checked = ExtResource("11_rad_on")
+CheckBox/icons/radio_unchecked = ExtResource("10_rad_off")
+HSlider/icons/grabber = ExtResource("13_sld_grb")
+HSlider/icons/grabber_highlight = ExtResource("13_sld_grb")
+HSlider/styles/slider = SubResource("StyleBoxTexture_slider")
+Label/colors/font_color = Color(0.2275, 0.1529, 0.1098, 1.0000)
+Panel/styles/panel = SubResource("StyleBoxTexture_panel")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_panel")
+ProgressBar/styles/background = SubResource("StyleBoxTexture_bar_bg")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_bar_fill")
